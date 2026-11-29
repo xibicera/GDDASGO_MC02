@@ -8,5 +8,6 @@ private:
 
 public:
     Room();
-    
+    Room(string roomType);
+    string randomizedType();
 };
