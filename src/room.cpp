@@ -2,14 +2,15 @@
 
 Room::Room()
 {
+    randomizedType();
 }
 
 RoomType Room::randomizedType()
 {   
     // Generating random number within a range of 1-100
     random_device rd;
-    mt19937 random(rd());
-    uniform_int_distribution distrib(1, 100);
+    static mt19937 random(rd());
+    uniform_int_distribution<int> distrib(1, 100);
 
     int randomVal = distrib(random);
 
@@ -23,6 +24,8 @@ RoomType Room::randomizedType()
         roomType = RoomType::REST;
     else
         roomType = RoomType::MERCHANT;    
+
+    return roomType;
 }
 
 string Room::readTypeName(RoomType type) const
