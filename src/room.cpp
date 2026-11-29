@@ -1,7 +1,35 @@
 #include "room.h"
 
-class Room
+Room::Room()
 {
-private:
-    
-};
+}
+
+RoomType Room::randomizedType()
+{   
+    // Generating random number within a range of 1-100
+    random_device rd;
+    mt19937 random(rd());
+    uniform_int_distribution distrib(1, 100);
+
+    int randomVal = distrib(random);
+
+    if (randomVal <= 40)
+        roomType = RoomType::ENEMY;
+    else if (randomVal <= 65)
+        roomType = RoomType::MYSTERY;
+    else if (randomVal <= 80)
+        roomType = RoomType::TREASURE;
+    else if (randomVal <= 95)
+        roomType = RoomType::REST;
+    else
+        roomType = RoomType::MERCHANT;    
+}
+
+string Room::readTypeName(RoomType type) const
+{   return RoomTypeToString[type];  }
+
+int Room::getX() const
+{   return y;   }
+
+int Room::getY() const
+{   return x;   }
