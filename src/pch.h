@@ -9,3 +9,5 @@
 #include <algorithm>
 #include <cstdio>
 #include <functional>
+
+using namespace std;
