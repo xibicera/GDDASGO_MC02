@@ -106,11 +106,13 @@ void validate(const Matrix& m)
     }
 }
 
-void printBFSRoute(const Routing& r)
+void printBFSRoute(const Matrix& m, const Routing& r)
 {
     std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
     for (size_t i = 0; i < r.path.size(); i++)
     {
+        const Room& room = m.whatRoom(r.path[i]);
+        std::cout << "(" << room.getX() + 1 << ", " << room.getY() << ")";
         if(i < r.path.size() - 1)
         {
             std::cout << " -> ";
@@ -119,11 +121,13 @@ void printBFSRoute(const Routing& r)
     std::cout << "\n";
 }
 
-void printDFSRoute(const Routing& r)
+void printDFSRoute(const Matrix& m, const Routing& r)
 {
     std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
     for (size_t i = 0; i < r.path.size(); i++)
     {
+        const Room& room = m.whatRoom(r.path[i]);
+        std::cout << "(" << room.getX() + 1 << " , " << room.getY() << ")";
         if(i < r.path.size() - 1)
         {
             std::cout << " -> ";
@@ -139,10 +143,10 @@ int main()
     m.generateMap(6);
     printAdjacencyMatrix(m);
     printMatrix(m);
-    printBFSRoute(bfs(m, "treasure", true));
-    printBFSRoute(bfs(m, "mystery", true));
-    printBFSRoute(bfs(m, "enemy", false));
-    printBFSRoute(bfs(m, "enemy", true));
+    printBFSRoute(m ,bfs(m, "treasure", true));
+    printBFSRoute(m ,bfs(m, "mystery", true));
+    printBFSRoute(m ,bfs(m, "enemy", false));
+    printBFSRoute(m ,bfs(m, "enemy", true));
 
     for (int i = 0; i < 10000; i++)
     {

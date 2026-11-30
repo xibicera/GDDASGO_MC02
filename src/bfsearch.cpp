@@ -26,7 +26,7 @@ Routing bfs(const Matrix& m, const std::string& type, bool want)
             int count = 0;
             for(size_t i = 0; i < path.size(); i++)
             {
-                if(m.whatRoom(i).readTypeName() == type)
+                if(m.whatRoom(path[i]).readTypeName() == type)
                     count++;
             }
 
@@ -46,7 +46,17 @@ Routing bfs(const Matrix& m, const std::string& type, bool want)
                 output.count = count;
                 first = false;
             }
+            continue;
         }
+        //added vector variable for the for-loop
+        std::vector<int> n = m.nextRoom(last);
+        for (size_t i = 0; i < n.size(); i++)
+        {
+            std::vector<int> newPath = path;
+            newPath.push_back(n[i]);
+            queue.push(newPath);
+        }
+        
     }
     return output;
 }
