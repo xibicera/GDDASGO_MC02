@@ -13,4 +13,6 @@ add_executable(${PROJECT_NAME}
     room.cpp
     bfsearch.cpp
     matrix.cpp
+    bfsearch.cpp
+    dfsearch.cpp
 )

@@ -13,14 +13,15 @@ private:
     std::vector<std::vector<bool>> adjacency;
     std::vector<bool> used;
 
-    static int id(int f, int col) { return f * COL + col; }
     bool cross(int f, int iCol, int toCol) const;
 
 public:
     Matrix();
+    static int id(int f, int col) { return f * COL + col; }
     void generateMap(int paths = 6);
     void nodeConnect(int x, int y);
     bool connected(int x, int y) const;
+    bool isUsed(int node) const;
     std::vector<int> nextRoom(int from) const;
 
 };

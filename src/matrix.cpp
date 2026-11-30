@@ -13,6 +13,7 @@ Matrix::Matrix() : adjacency(NODES, std::vector<bool>(NODES, false)), used(NODES
 
 void Matrix::nodeConnect(int x, int y) { adjacency[x][y] = true;}
 bool Matrix::connected(int x, int y) const { return adjacency[x][y]; }
+bool Matrix::isUsed(int node) const { return used[node]; }
 
 std::vector<int> Matrix::nextRoom(int x) const 
 {
