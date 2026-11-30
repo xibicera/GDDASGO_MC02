@@ -12,4 +12,5 @@ add_executable(${PROJECT_NAME}
     ucs.cpp
     room.cpp
     bfsearch.cpp
+    matrix.cpp
 )

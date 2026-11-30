@@ -19,13 +19,17 @@ Room::Room(int x, int y) : roomType(RoomType::ENEMY), x(x), y(y)
 }
 
 RoomType Room::randomizedType()
-{   
-    // Generating random number within a range of 1-100
-    std::random_device rd;
-    static std::mt19937 random(rd());
-    std::uniform_int_distribution<int> distrib(1, 100);
+{
+    static std::mt19937 randomized = [] {
+        const auto now = std::chrono::high_resolution_clock::now();
+        const auto seedGen = static_cast<unsigned int>(now.time_since_epoch().count());
+        std::random_device rd;
+        
+        return std::mt19937(seedGen ^ rd());
+    }();
 
-    int randomVal = distrib(random);
+    std::uniform_int_distribution<int> distrib(1, 100);
+    int randomVal = distrib(randomized);
 
     if (randomVal <= 40)
         roomType = RoomType::ENEMY;
@@ -36,7 +40,7 @@ RoomType Room::randomizedType()
     else if (randomVal <= 95)
         roomType = RoomType::REST;
     else
-        roomType = RoomType::MERCHANT;    
+        roomType = RoomType::MERCHANT;
 
     return roomType;
 }
