@@ -170,6 +170,7 @@ DijkstraRouting dijkstra(const Matrix&)
               << " ms\n";
     std::cout << "Dijkstra-only map edge-weight total: "
               << result.mapCostTotal << "\n";
+    std::cout << "Dijkstra uses a separate fixed map, not the BFS/DFS map.\n";
 
     if (destination != -1)
     {

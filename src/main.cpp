@@ -18,6 +18,45 @@ void printAdjacencyMatrix(const Matrix& m)
     std::cout << '\n' << std::endl;
 }
 
+void printAdjacencyList(const Matrix& m)
+{
+    std::cout << "Adjacency List (node id (column, floor) -> neighbors):\n";
+    for (int node = 0; node < NODES; ++node)
+    {
+        if (!m.isUsed(node))
+        {
+            continue;
+        }
+
+        const Room& room = m.whatRoom(node);
+        std::cout << node << " (" << room.getX() + 1 << ", "
+                  << room.getY() << ") -> ";
+        const std::vector<int> neighbors = m.nextRoom(node);
+        if (neighbors.empty())
+        {
+            std::cout << "{}";
+        }
+        else
+        {
+            std::cout << "{";
+            for (size_t i = 0; i < neighbors.size(); ++i)
+            {
+                const int neighbor = neighbors[i];
+                const Room& neighborRoom = m.whatRoom(neighbor);
+                std::cout << neighbor << " (" << neighborRoom.getX() + 1
+                          << ", " << neighborRoom.getY() << ")";
+                if (i + 1 < neighbors.size())
+                {
+                    std::cout << ", ";
+                }
+            }
+            std::cout << "}";
+        }
+        std::cout << '\n';
+    }
+    std::cout << '\n';
+}
+
 void printMatrix(const Matrix& m)
 {
     // Print top row first. Each node row is preceded by a line of edges.
@@ -184,6 +223,7 @@ int main()
     Matrix m;
     m.generateMap(6);
     printAdjacencyMatrix(m);
+    printAdjacencyList(m);
     printMatrix(m);
     double bfsTreasureMs;
     const Routing bfsTreasure = runTimed(
