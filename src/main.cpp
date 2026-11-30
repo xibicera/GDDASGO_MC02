@@ -24,8 +24,27 @@ void printMatrix(const Matrix& m)
 
         std::cout << (r < 10 ? " " : "") << r << " ";
         for (int c = 0; c < COL; c++)
-            std::cout << (m.isUsed(Matrix::id(r, c)) ? '*' : '.') << ' ';
-        std::cout << '\n';
+        {
+            if(m.isUsed((Matrix::id(r, c))))
+            {
+                //gets the name of the roomType, checks within the conditional to output a different symbol within the matrix
+                std::string typeName = m.whatRoom(Matrix::id(r, c)).readTypeName();
+                if(typeName == "enemy")
+                    std::cout << 'E';
+                else if(typeName == "treasure")
+                    std::cout << 'T';
+                else if(typeName == "rest")
+                    std::cout << 'R';
+                else if(typeName == "mystery")
+                    std::cout << '?';
+                else if(typeName == "merchant")
+                    std::cout << 'S';
+            }
+            else
+                std::cout << '.';
+            std::cout << ' ';
+        }
+        std::cout << "\n";
     }
 }
 

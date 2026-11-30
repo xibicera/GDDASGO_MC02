@@ -14,6 +14,7 @@ Matrix::Matrix() : adjacency(NODES, std::vector<bool>(NODES, false)), used(NODES
 void Matrix::nodeConnect(int x, int y) { adjacency[x][y] = true;}
 bool Matrix::connected(int x, int y) const { return adjacency[x][y]; }
 bool Matrix::isUsed(int node) const { return used[node]; }
+const Room& Matrix::whatRoom(int roomNode) const { return rooms[roomNode];}
 
 std::vector<int> Matrix::nextRoom(int x) const 
 {
@@ -36,7 +37,11 @@ bool Matrix::cross(int f, int fCol, int toCol) const
 
 void Matrix::generateMap(int paths)
 {
-    static std::mt19937 rngsus { std::random_device{}() };
+    static std::mt19937 rngsus = [] {
+        auto now = std::chrono::high_resolution_clock::now().time_since_epoch().count();
+        return std::mt19937(static_cast<unsigned int>(now) ^ std::random_device{}());
+    }();
+
     std::uniform_int_distribution<int> colDist(0, COL - 1);
 
     int fStart = -1;
@@ -70,6 +75,17 @@ void Matrix::generateMap(int paths)
             nodeConnect(id(j, col), id(j + 1, nextColumn));
             used[id(j + 1, nextColumn)] = true;  
             col = nextColumn;
+        }
+
+        //force room type to specific rows
+        for (int j = 0; j < ROW - 1; j++)            
+        {
+            if (used[id(0, j)])
+                rooms[id(0, j)].forceType(RoomType::ENEMY);
+            if (used[id(7, j)])
+                rooms[id(7, j)].forceType(RoomType::TREASURE);
+            if (used[id(ROW - 1, j)])
+                rooms[id(ROW - 1, j)].forceType(RoomType::REST);
         }
     }
 }

@@ -1,5 +1,8 @@
 # GDDASGO_MC02
 Group No. 1
+Bicera, Xi B.
+Lim, Prinz Jakob C.
+Dela Chica, Hans Kyan S.
 
 Overview
 
