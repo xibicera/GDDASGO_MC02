@@ -46,6 +46,7 @@ void dfsVisit(const Matrix& m, int node, std::vector<int>& path, const std::stri
 
 Routing dfs(const Matrix& m, const  std::string& type, bool want)
 {
+    const auto startTime = std::chrono::steady_clock::now();
     Routing output;
     std::vector<int> path;
 
@@ -54,6 +55,13 @@ Routing dfs(const Matrix& m, const  std::string& type, bool want)
         if(m.isUsed(Matrix::id(0, i)))
             dfsVisit(m, Matrix::id(0, i), path, type, want, output, 0);
     }
+
+    const auto elapsed =
+        std::chrono::steady_clock::now() - startTime;
+    std::cout << "DFS runtime for " << (want ? "most " : "least ")
+              << type << ": "
+              << std::chrono::duration<double, std::milli>(elapsed).count()
+              << " ms\n";
     
     return output;
 }

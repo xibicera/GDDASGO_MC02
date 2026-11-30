@@ -2,6 +2,7 @@
 
 Routing bfs(const Matrix& m, const std::string& type, bool want)
 {
+    const auto startTime = std::chrono::steady_clock::now();
     Routing output;
     bool first = true;
     std::queue<std::vector<int>> queue;
@@ -58,5 +59,13 @@ Routing bfs(const Matrix& m, const std::string& type, bool want)
         }
         
     }
+
+    const auto elapsed =
+        std::chrono::steady_clock::now() - startTime;
+    std::cout << "BFS runtime for " << (want ? "most " : "least ")
+              << type << ": "
+              << std::chrono::duration<double, std::milli>(elapsed).count()
+              << " ms\n";
+
     return output;
 }
