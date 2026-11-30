@@ -27,4 +27,6 @@ C:\MCO2>cmake –build build
 The program should print out the coordinates in the grid, a visual representation of the map, and the BFS and DFS traversals
 for different conditions (e.g. most treasure, most mystery, etc.), along with Dijkstra's lowest-cost route.
 
-Djikstra's uses bonus weights which add 1 to an edge spanning two columns and treats unspecified as cost 1. 
+Dijkstra runs on a separate weighted graph with total edge cost 18. It uses the bonus transition weights, adds 1 to
+an edge spanning two columns, and assigns unspecified transitions cost 1. BFS, DFS, and Dijkstra print their
+individual search runtimes in milliseconds.

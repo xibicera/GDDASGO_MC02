@@ -1,20 +1,36 @@
 #include "djk.h"
 
+#include <cstdlib>
 #include <limits>
 #include <queue>
+#include <stdexcept>
 
 namespace
 {
+struct DijkstraMap
+{
+    std::vector<std::string> roomTypes = std::vector<std::string>(NODES);
+    std::vector<std::vector<int>> edges = std::vector<std::vector<int>>(NODES);
+
+    void setRoom(int row, int col, const std::string& type)
+    {
+        roomTypes[Matrix::id(row, col)] = type;
+    }
+
+    void connect(int fromRow, int fromCol, int toRow, int toCol)
+    {
+        edges[Matrix::id(fromRow, fromCol)].push_back(Matrix::id(toRow, toCol));
+    }
+};
+
 bool isRestOrMerchant(const std::string& type)
 {
     return type == "rest" || type == "merchant";
 }
-}
 
-int dijkstraEdgeWeight(const Matrix& m, int from, int to)
+int edgeWeight(const std::string& fromType, const std::string& toType,
+               int from, int to)
 {
-    const std::string fromType = m.whatRoom(from).readTypeName();
-    const std::string toType = m.whatRoom(to).readTypeName();
     int weight = 1;
 
     if (fromType == "enemy" || toType == "enemy")
@@ -49,8 +65,44 @@ int dijkstraEdgeWeight(const Matrix& m, int from, int to)
     return weight;
 }
 
-DijkstraRouting dijkstra(const Matrix& m)
+DijkstraMap createDijkstraMap()
 {
+    DijkstraMap map;
+    for (int col = 2; col <= 4; ++col)
+    {
+        map.setRoom(0, col, "enemy");
+        map.connect(0, col, 1, 3);
+        map.setRoom(ROW - 1, col, "rest");
+        map.connect(10, 3, ROW - 1, col);
+    }
+
+    const std::vector<std::string> spineTypes = {
+        "treasure", "rest", "mystery", "treasure", "mystery",
+        "treasure", "mystery", "treasure", "rest", "enemy"
+    };
+    for (size_t i = 0; i < spineTypes.size(); ++i)
+    {
+        const int row = static_cast<int>(i) + 1;
+        map.setRoom(row, 3, spineTypes[i]);
+        if (row > 1)
+        {
+            map.connect(row - 1, 3, row, 3);
+        }
+    }
+
+    return map;
+}
+}
+
+int dijkstraEdgeWeight(const Matrix& m, int from, int to)
+{
+    return edgeWeight(m.whatRoom(from).readTypeName(),
+                      m.whatRoom(to).readTypeName(), from, to);
+}
+
+DijkstraRouting dijkstra(const Matrix&)
+{
+    const DijkstraMap map = createDijkstraMap();
     DijkstraRouting result;
     const int infinity = std::numeric_limits<int>::max();
     std::vector<int> distances(NODES, infinity);
@@ -59,24 +111,28 @@ DijkstraRouting dijkstra(const Matrix& m)
     std::priority_queue<QueueEntry, std::vector<QueueEntry>,
                         std::greater<QueueEntry>> pending;
 
-    for (int col = 0; col < COL; ++col)
+    for (int col = 2; col <= 4; ++col)
     {
         const int start = Matrix::id(0, col);
-        if (m.isUsed(start))
-        {
-            distances[start] = 0;
-            pending.push({0, start});
-        }
+        distances[start] = 0;
+        pending.push({0, start});
     }
 
     for (int node = 0; node < NODES; ++node)
     {
-        for (int next : m.nextRoom(node))
+        for (int next : map.edges[node])
         {
-            result.mapCostTotal += dijkstraEdgeWeight(m, node, next);
+            result.mapCostTotal += edgeWeight(
+                map.roomTypes[node], map.roomTypes[next], node, next);
         }
     }
+    if (result.mapCostTotal != 18)
+    {
+        throw std::logic_error("The Dijkstra-only map must have total cost 18.");
+    }
 
+    const auto startTime = std::chrono::steady_clock::now();
+    int destination = -1;
     while (!pending.empty())
     {
         const auto [cost, node] = pending.top();
@@ -89,18 +145,15 @@ DijkstraRouting dijkstra(const Matrix& m)
         ++result.checked;
         if (node / COL == ROW - 1)
         {
+            destination = node;
             result.cost = cost;
-            for (int current = node; current != -1; current = previous[current])
-            {
-                result.path.push_back(current);
-            }
-            std::reverse(result.path.begin(), result.path.end());
-            return result;
+            break;
         }
 
-        for (int next : m.nextRoom(node))
+        for (int next : map.edges[node])
         {
-            const int nextCost = cost + dijkstraEdgeWeight(m, node, next);
+            const int nextCost = cost + edgeWeight(
+                map.roomTypes[node], map.roomTypes[next], node, next);
             if (nextCost < distances[next])
             {
                 distances[next] = nextCost;
@@ -108,6 +161,24 @@ DijkstraRouting dijkstra(const Matrix& m)
                 pending.push({nextCost, next});
             }
         }
+    }
+
+    const auto elapsed =
+        std::chrono::steady_clock::now() - startTime;
+    std::cout << "Dijkstra runtime: "
+              << std::chrono::duration<double, std::milli>(elapsed).count()
+              << " ms\n";
+    std::cout << "Dijkstra-only map edge-weight total: "
+              << result.mapCostTotal << "\n";
+
+    if (destination != -1)
+    {
+        for (int current = destination; current != -1;
+             current = previous[current])
+        {
+            result.path.push_back(current);
+        }
+        std::reverse(result.path.begin(), result.path.end());
     }
 
     return result;
