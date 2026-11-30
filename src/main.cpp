@@ -3,6 +3,7 @@
 #include "room.h"
 #include "matrix.h"
 #include "search.h"
+#include "djk.h"
 
 void printAdjacencyMatrix(const Matrix& m)
 {
@@ -106,23 +107,19 @@ void validate(const Matrix& m)
     }
 }
 
-void printBFSRoute(const Matrix& m, const Routing& r, std::string type)
+template <typename Search>
+auto runTimed(Search search, double& elapsedMilliseconds)
 {
-    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n";
-    std::cout << "Most " << type << ": ";
-    for (size_t i = 0; i < r.path.size(); i++)
-    {
-        const Room& room = m.whatRoom(r.path[i]);
-        std::cout << "(" << room.getX() + 1 << ", " << room.getY() << ")";
-        if(i < r.path.size() - 1)
-        {
-            std::cout << " -> ";
-        }
-    }
-    std::cout << "\n\n";
+    const auto start = std::chrono::steady_clock::now();
+    auto result = search();
+    const auto end = std::chrono::steady_clock::now();
+    elapsedMilliseconds =
+        std::chrono::duration<double, std::milli>(end - start).count();
+    return result;
 }
 
-void printDFSRoute(const Matrix& m, const Routing& r, std::string type)
+void printBFSRoute(const Matrix& m, const Routing& r, std::string type,
+                   double elapsedMilliseconds)
 {
     std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n";
     std::cout << "Most " << type << ": ";
@@ -135,7 +132,50 @@ void printDFSRoute(const Matrix& m, const Routing& r, std::string type)
             std::cout << " -> ";
         }
     }
-    std::cout << "\n\n";
+    std::cout << "\nRuntime: " << elapsedMilliseconds << " ms\n\n";
+}
+
+void printDFSRoute(const Matrix& m, const Routing& r, std::string type,
+                   double elapsedMilliseconds)
+{
+    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n";
+    std::cout << "Most " << type << ": ";
+    for (size_t i = 0; i < r.path.size(); i++)
+    {
+        const Room& room = m.whatRoom(r.path[i]);
+        std::cout << "(" << room.getX() + 1 << ", " << room.getY() << ")";
+        if(i < r.path.size() - 1)
+        {
+            std::cout << " -> ";
+        }
+    }
+    std::cout << "\nRuntime: " << elapsedMilliseconds << " ms\n\n";
+}
+
+void printDijkstraRoute(const Matrix& m, const DijkstraRouting& r)
+{
+    std::cout << "Dijkstra lowest-cost route: ";
+    if (r.path.empty())
+    {
+        std::cout << "No route found.\n";
+    }
+    else
+    {
+        for (size_t i = 0; i < r.path.size(); ++i)
+        {
+            const Room& room = m.whatRoom(r.path[i]);
+            std::cout << "(" << room.getX() + 1 << ", " << room.getY() << ")";
+            if (i + 1 < r.path.size())
+            {
+                std::cout << " -> ";
+            }
+        }
+        std::cout << "\nRoute cost: " << r.cost << '\n';
+    }
+
+    std::cout << "Total weight of all map edges: " << r.mapCostTotal
+              << " (reference value: 18)\n"
+              << "Nodes checked: " << r.checked << "\n\n";
 }
 
 int main()
@@ -145,14 +185,40 @@ int main()
     m.generateMap(6);
     printAdjacencyMatrix(m);
     printMatrix(m);
-    printBFSRoute(m ,bfs(m, "treasure", true), "treasure");
-    printBFSRoute(m ,bfs(m, "mystery", true), "mystery");
-    printBFSRoute(m ,bfs(m, "enemy", false), "enemy");
-    printBFSRoute(m ,bfs(m, "enemy", true), "enemy");
-    printDFSRoute(m ,dfs(m, "treasure", true), "treasure");
-    printDFSRoute(m ,dfs(m, "mystery", true), "mystery");
-    printDFSRoute(m ,dfs(m, "enemy", false), "enemy");
-    printDFSRoute(m ,dfs(m, "enemy", true), "enemy");
+    double bfsTreasureMs;
+    const Routing bfsTreasure = runTimed(
+        [&] { return bfs(m, "treasure", true); }, bfsTreasureMs);
+    printBFSRoute(m, bfsTreasure, "treasure", bfsTreasureMs);
+    double bfsMysteryMs;
+    const Routing bfsMystery = runTimed(
+        [&] { return bfs(m, "mystery", true); }, bfsMysteryMs);
+    printBFSRoute(m, bfsMystery, "mystery", bfsMysteryMs);
+    double bfsSafestMs;
+    const Routing bfsSafest = runTimed(
+        [&] { return bfs(m, "enemy", false); }, bfsSafestMs);
+    printBFSRoute(m, bfsSafest, "enemy", bfsSafestMs);
+    double bfsDangerousMs;
+    const Routing bfsDangerous = runTimed(
+        [&] { return bfs(m, "enemy", true); }, bfsDangerousMs);
+    printBFSRoute(m, bfsDangerous, "enemy", bfsDangerousMs);
+
+    double dfsTreasureMs;
+    const Routing dfsTreasure = runTimed(
+        [&] { return dfs(m, "treasure", true); }, dfsTreasureMs);
+    printDFSRoute(m, dfsTreasure, "treasure", dfsTreasureMs);
+    double dfsMysteryMs;
+    const Routing dfsMystery = runTimed(
+        [&] { return dfs(m, "mystery", true); }, dfsMysteryMs);
+    printDFSRoute(m, dfsMystery, "mystery", dfsMysteryMs);
+    double dfsSafestMs;
+    const Routing dfsSafest = runTimed(
+        [&] { return dfs(m, "enemy", false); }, dfsSafestMs);
+    printDFSRoute(m, dfsSafest, "enemy", dfsSafestMs);
+    double dfsDangerousMs;
+    const Routing dfsDangerous = runTimed(
+        [&] { return dfs(m, "enemy", true); }, dfsDangerousMs);
+    printDFSRoute(m, dfsDangerous, "enemy", dfsDangerousMs);
+    printDijkstraRoute(m, dijkstra(m));
 
     for (int i = 0; i < 10000; i++)
     {

@@ -25,4 +25,6 @@ C:\MCO2>cmake -B build
 C:\MCO2>cmake –build build
 
 The program should print out the coordinates in the grid, a visual representation of the map, and the BFS and DFS traversals
-for different conditions (e.g. most treasure, most mystery, etc.)
+for different conditions (e.g. most treasure, most mystery, etc.), along with Dijkstra's lowest-cost route.
+
+Djikstra's uses bonus weights which add 1 to an edge spanning two columns and treats unspecified as cost 1. 
