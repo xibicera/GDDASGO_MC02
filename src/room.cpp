@@ -29,7 +29,7 @@ RoomType Room::randomizedType()
 }
 
 std::string Room::readTypeName(RoomType type) const
-{   return RoomTypeToString[type];  }
+{   return RoomTypeToString.at(type);  }
 
 int Room::getX() const
 {   return y;   }
