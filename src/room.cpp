@@ -1,6 +1,19 @@
 #include "room.h"
 
-Room::Room()
+const std::map<RoomType, std::string> RoomTypeToString = {
+    { RoomType::ENEMY,    "enemy"    },
+    { RoomType::TREASURE, "treasure" },
+    { RoomType::MERCHANT, "merchant" },
+    { RoomType::REST,     "rest"     },
+    { RoomType::MYSTERY,  "mystery"  }
+};
+
+Room::Room() : roomType(RoomType::ENEMY), x(0), y(0)
+{
+    randomizedType();
+}
+
+Room::Room(int x, int y) : roomType(RoomType::ENEMY), x(x), y(y)
 {
     randomizedType();
 }
@@ -28,14 +41,10 @@ RoomType Room::randomizedType()
     return roomType;
 }
 
-void Room::forceType(RoomType type)
-{   roomType = type;    }
+void Room::forceType(RoomType type){ roomType = type; }
 
-std::string Room::readTypeName() const
-{   return RoomTypeToString.at(roomType);  }
+std::string Room::readTypeName() const { return RoomTypeToString.at(roomType); }
 
-int Room::getX() const
-{   return x;   }
+int Room::getX() const { return x; }
 
-int Room::getY() const
-{   return y;   }
+int Room::getY() const { return y; }
