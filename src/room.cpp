@@ -8,9 +8,9 @@ Room::Room()
 RoomType Room::randomizedType()
 {   
     // Generating random number within a range of 1-100
-    random_device rd;
-    static mt19937 random(rd());
-    uniform_int_distribution<int> distrib(1, 100);
+    std::random_device rd;
+    static std::mt19937 random(rd());
+    std::uniform_int_distribution<int> distrib(1, 100);
 
     int randomVal = distrib(random);
 
@@ -28,7 +28,7 @@ RoomType Room::randomizedType()
     return roomType;
 }
 
-string Room::readTypeName(RoomType type) const
+std::string Room::readTypeName(RoomType type) const
 {   return RoomTypeToString[type];  }
 
 int Room::getX() const
