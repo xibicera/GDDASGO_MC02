@@ -6,13 +6,18 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-
-add_executable(${PROJECT_NAME}
+set(SOURCES
     main.cpp
-    ucs.cpp
     room.cpp
-    bfsearch.cpp
     matrix.cpp
-    bfsearch.cpp
-    dfsearch.cpp
+
 )
+
+# Headers are listed so they show up in the Visual Studio Solution Explorer
+set(HEADERS
+    pch.h
+    room.h
+    matrix.h
+)
+
+add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
