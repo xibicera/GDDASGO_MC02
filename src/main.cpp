@@ -106,9 +106,10 @@ void validate(const Matrix& m)
     }
 }
 
-void printBFSRoute(const Matrix& m, const Routing& r)
+void printBFSRoute(const Matrix& m, const Routing& r, std::string type)
 {
-    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
+    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n";
+    std::cout << "Most " << type << ": ";
     for (size_t i = 0; i < r.path.size(); i++)
     {
         const Room& room = m.whatRoom(r.path[i]);
@@ -118,12 +119,13 @@ void printBFSRoute(const Matrix& m, const Routing& r)
             std::cout << " -> ";
         }
     }
-    std::cout << "\n";
+    std::cout << "\n\n";
 }
 
-void printDFSRoute(const Matrix& m, const Routing& r)
+void printDFSRoute(const Matrix& m, const Routing& r, std::string type)
 {
-    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
+    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n";
+    std::cout << "Most " << type << ": ";
     for (size_t i = 0; i < r.path.size(); i++)
     {
         const Room& room = m.whatRoom(r.path[i]);
@@ -133,7 +135,7 @@ void printDFSRoute(const Matrix& m, const Routing& r)
             std::cout << " -> ";
         }
     }
-    std::cout << "\n";
+    std::cout << "\n\n";
 }
 
 int main()
@@ -143,10 +145,14 @@ int main()
     m.generateMap(6);
     printAdjacencyMatrix(m);
     printMatrix(m);
-    printBFSRoute(m ,bfs(m, "treasure", true));
-    printBFSRoute(m ,bfs(m, "mystery", true));
-    printBFSRoute(m ,bfs(m, "enemy", false));
-    printBFSRoute(m ,bfs(m, "enemy", true));
+    printBFSRoute(m ,bfs(m, "treasure", true), "treasure");
+    printBFSRoute(m ,bfs(m, "mystery", true), "mystery");
+    printBFSRoute(m ,bfs(m, "enemy", false), "enemy");
+    printBFSRoute(m ,bfs(m, "enemy", true), "enemy");
+    printDFSRoute(m ,bfs(m, "treasure", true), "treasure");
+    printDFSRoute(m ,bfs(m, "mystery", true), "mystery");
+    printDFSRoute(m ,bfs(m, "enemy", false), "enemy");
+    printDFSRoute(m ,bfs(m, "enemy", true), "enemy");
 
     for (int i = 0; i < 10000; i++)
     {

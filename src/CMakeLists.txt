@@ -10,7 +10,7 @@ set(SOURCES
     main.cpp
     room.cpp
     matrix.cpp
-
+    bfsearch.cpp
 )
 
 # Headers are listed so they show up in the Visual Studio Solution Explorer
@@ -18,6 +18,7 @@ set(HEADERS
     pch.h
     room.h
     matrix.h
+    search.h
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
