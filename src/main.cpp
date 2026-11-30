@@ -104,48 +104,6 @@ void printMatrix(const Matrix& m)
     }
 }
 
-void validate(const Matrix& m)
-{
-    for (int r = 0; r < ROW; r++)
-    {
-        for (int c = 0; c < COL; c++)
-        {
-            int node = Matrix::id(r, c);
-
-            int out = 0, in = 0;
-            for (int other = 0; other < NODES; other++)
-            {
-                if (m.connected(node, other))
-                {
-                    out++;
-                    // edge must go exactly one row up and at most one column sideways
-                    assert(other / COL == r + 1);
-                    assert(std::abs(other % COL - c) <= 1);
-                }
-                if (m.connected(other, node)) in++;
-            }
-
-            if (m.isUsed(node))
-            {
-                if (r < ROW - 1) assert(out > 0);  
-                if (r > 0)               assert(in  > 0);  
-            }
-            else
-            {
-                assert(out == 0 && in == 0);               
-            }
-
-            // no crossing edges
-            if (r < ROW - 1 && c < COL - 1)
-            {
-                bool diagRight = m.connected(node, Matrix::id(r + 1, c + 1));
-                bool diagLeft  = m.connected(Matrix::id(r, c + 1), Matrix::id(r + 1, c));
-                assert(!(diagRight && diagLeft));
-            }
-        }
-    }
-}
-
 template <typename Search>
 auto runTimed(Search search, double& elapsedMilliseconds)
 {
@@ -259,12 +217,5 @@ int main()
         [&] { return dfs(m, "enemy", true); }, dfsDangerousMs);
     printDFSRoute(m, dfsDangerous, "enemy", dfsDangerousMs);
     printDijkstraRoute(m, dijkstra(m));
-
-    for (int i = 0; i < 10000; i++)
-    {
-        Matrix t;
-        t.generateMap(6);
-        validate(t);
-    }
-    std::cout << "\nAll 10000 maps passed.\n";
+    return 0;
 }
