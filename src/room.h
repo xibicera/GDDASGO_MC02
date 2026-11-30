@@ -2,7 +2,7 @@
 #include "pch.h"
 
 enum class RoomType{ ENEMY, TREASURE, MERCHANT, REST, MYSTERY };
-map<RoomType, string> RoomTypeToString = {
+std::map<RoomType, std::string> RoomTypeToString = {
     { RoomType::ENEMY, "enemy" },
     { RoomType::TREASURE, "treasure" },
     { RoomType::MERCHANT, "merchant"},
@@ -20,7 +20,7 @@ private:
 public:
     Room();
     RoomType randomizedType();
-    string readTypeName(RoomType type) const;
+    std::string readTypeName(RoomType type) const;
 
     int getX() const;
     int getY() const;
