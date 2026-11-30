@@ -77,8 +77,8 @@ void Matrix::generateMap(int paths)
             col = nextColumn;
         }
 
-        //force room type to specific rows
-        for (int j = 0; j < ROW - 1; j++)            
+        //force room type
+        for (int j = 0; j < COL; j++)            
         {
             if (used[id(0, j)])
                 rooms[id(0, j)].forceType(RoomType::ENEMY);

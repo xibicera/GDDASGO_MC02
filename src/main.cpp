@@ -3,9 +3,22 @@
 #include "room.h"
 #include "matrix.h"
 
+void printAdjacencyMatrix(const Matrix& m)
+{
+    for (int c = 0; c < NODES; c++)
+    {   
+        for (int i = 0; i < NODES; i++)
+        {
+            std::cout << (m.connected(c, i));
+        }  
+        std::cout << '\n';
+    }
+    std::cout << '\n' << std::endl;
+}
+
 void printMatrix(const Matrix& m)
 {
-    // Print top row first. Each node row is followed by a line of edges.
+    // Print top row first. Each node row is preceded by a line of edges.
     for (int r = ROW - 1; r >= 0; r--)
     {
         if (r < ROW - 1)
@@ -22,29 +35,31 @@ void printMatrix(const Matrix& m)
             std::cout << "   " << line << '\n';
         }
 
-        std::cout << (r < 10 ? " " : "") << r << " ";
+        //floor numbers
+        std::cout << (r + 1 < 10 ? " " : "") << r + 1 << " ";
         for (int c = 0; c < COL; c++)
-        {
-            if(m.isUsed((Matrix::id(r, c))))
+        {   
+            //symbols for room readibilitty
+            if (m.isUsed(Matrix::id(r, c)))
             {
-                //gets the name of the roomType, checks within the conditional to output a different symbol within the matrix
                 std::string typeName = m.whatRoom(Matrix::id(r, c)).readTypeName();
-                if(typeName == "enemy")
+                if (typeName == "enemy")
                     std::cout << 'E';
-                else if(typeName == "treasure")
+                else if (typeName == "treasure")
                     std::cout << 'T';
-                else if(typeName == "rest")
+                else if (typeName == "rest")
                     std::cout << 'R';
-                else if(typeName == "mystery")
+                else if (typeName == "mystery")
                     std::cout << '?';
-                else if(typeName == "merchant")
+                else if (typeName == "merchant")
                     std::cout << 'S';
             }
             else
                 std::cout << '.';
+
             std::cout << ' ';
         }
-        std::cout << "\n";
+        std::cout << '\n';
     }
 }
 
@@ -95,6 +110,7 @@ int main()
 
     Matrix m;
     m.generateMap(6);
+    printAdjacencyMatrix(m);
     printMatrix(m);
 
     for (int i = 0; i < 10000; i++)
