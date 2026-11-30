@@ -2,6 +2,7 @@
 #include "pch.h"
 #include "room.h"
 #include "matrix.h"
+#include "search.h"
 
 void printAdjacencyMatrix(const Matrix& m)
 {
@@ -105,6 +106,32 @@ void validate(const Matrix& m)
     }
 }
 
+void printBFSRoute(const Routing& r)
+{
+    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
+    for (size_t i = 0; i < r.path.size(); i++)
+    {
+        if(i < r.path.size() - 1)
+        {
+            std::cout << " -> ";
+        }
+    }
+    std::cout << "\n";
+}
+
+void printDFSRoute(const Routing& r)
+{
+    std::cout << "times entered: " << r.count << " routes checked in total: " << r.checked << "\n"; 
+    for (size_t i = 0; i < r.path.size(); i++)
+    {
+        if(i < r.path.size() - 1)
+        {
+            std::cout << " -> ";
+        }
+    }
+    std::cout << "\n";
+}
+
 int main()
 {
 
@@ -112,6 +139,10 @@ int main()
     m.generateMap(6);
     printAdjacencyMatrix(m);
     printMatrix(m);
+    printBFSRoute(bfs(m, "treasure", true));
+    printBFSRoute(bfs(m, "mystery", true));
+    printBFSRoute(bfs(m, "enemy", false));
+    printBFSRoute(bfs(m, "enemy", true));
 
     for (int i = 0; i < 10000; i++)
     {
