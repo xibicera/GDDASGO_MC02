@@ -2,8 +2,12 @@
 #include "pch.h"
 #include "matrix.h"
 
-std::vector<int> bfs(const Matrix& m);
-std::vector<int> bfs(const Matrix& m, int start);
+struct Routing
+{
+    std::vector<int> path;
+    int count = 0;
+    int checked = 0;
+};
 
-std::vector<int> dfs(const Matrix& m);
-std::vector<int> dfs(const Matrix& m, int start);
+Routing bfs(const Matrix& m, const std::string& type, bool want);
+Routing dfs(const Matrix& m, const std::string& type, bool want);
