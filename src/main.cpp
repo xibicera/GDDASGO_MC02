@@ -149,10 +149,10 @@ int main()
     printBFSRoute(m ,bfs(m, "mystery", true), "mystery");
     printBFSRoute(m ,bfs(m, "enemy", false), "enemy");
     printBFSRoute(m ,bfs(m, "enemy", true), "enemy");
-    printDFSRoute(m ,bfs(m, "treasure", true), "treasure");
-    printDFSRoute(m ,bfs(m, "mystery", true), "mystery");
-    printDFSRoute(m ,bfs(m, "enemy", false), "enemy");
-    printDFSRoute(m ,bfs(m, "enemy", true), "enemy");
+    printDFSRoute(m ,dfs(m, "treasure", true), "treasure");
+    printDFSRoute(m ,dfs(m, "mystery", true), "mystery");
+    printDFSRoute(m ,dfs(m, "enemy", false), "enemy");
+    printDFSRoute(m ,dfs(m, "enemy", true), "enemy");
 
     for (int i = 0; i < 10000; i++)
     {

@@ -1,38 +1,59 @@
 #include "search.h"
 
-Routing dfs(const Matrix& m, const std::string& type, bool want)
+//recursive implimentation for dfs
+void dfsVisit(const Matrix& m, int node, std::vector<int>& path, const std::string& type, bool want, Routing& output, int count)
 {
-	Routing output;
-	int n = NODES;
-	std::vector<bool> visited(n, false);
+	path.push_back(node);
+	
+    if (node / COL == ROW - 1)
+    {
+        output.checked += 1;
+        int count = 0;
+        for(size_t i = 0; i < path.size(); i++)
+        {
+            if(m.whatRoom(path[i]).readTypeName() == type)
+            {
+                count++;
+            }
+        }
+        bool better = false;
+        if (want)
+        {
+            if(count > output.count)
+                better = true;
+        }
+        else
+            if(count < output.count)
+                better = true;
+        
+        if(output.path.empty() || better)
+        {
+            output.path = path;
+            output.count = count;
+        }
+    }
+    else
+    {
+        std::vector<int> n = m.nextRoom(node);
+        for (size_t i = 0; i < n.size(); i++)
+        {
+            dfsVisit(m, n[i], path, type, want, output, 0);
+        }
+    }
 
-	std::stack<std::vector<int>> st;
+    path.pop_back();
+}
 
-	// going thru the 1st row for starting nodes
-	for (int i = 0;i < COL;i++) {
-		if (m.isUsed(Matrix::id(0, i))) {
-			st.push(Matrix::id(0, i));
-		}
-	}
+Routing dfs(const Matrix& m, const  std::string& type, bool want)
+{
+    Routing output;
+    std::vector<int> path;
 
-	// ok now traverse or smth
-	while (!st.empty()) {
-		int curr = st.top();
-		st.pop();
-
-		if (visited[curr]) continue;
-
-		visited[curr] = true;
-
-		for (int i = m[curr].size() - 1;i >= 0;--i) {
-			int neighbor = Matrix::id(curr,i);
-			if (!visited[neighbor]) {
-				st.push(neighbor);
-			}
-		}
-	}
-
-	output.path = st;
-	output.count = st.size();
-	return output;
+    for (int i = 0; i < COL; i++)
+    {
+        if(m.isUsed(Matrix::id(0, i)))
+            dfsVisit(m, Matrix::id(0, i), path, type, want, output, 0);
+    }
+    
+    return output;
 }
