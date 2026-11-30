@@ -28,6 +28,9 @@ RoomType Room::randomizedType()
     return roomType;
 }
 
+void Room::forceType(RoomType type)
+{   roomType = type;    }
+
 std::string Room::readTypeName() const
 {   return RoomTypeToString.at(roomType);  }
 
