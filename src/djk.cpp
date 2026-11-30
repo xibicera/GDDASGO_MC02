@@ -135,7 +135,9 @@ DijkstraRouting dijkstra(const Matrix&)
     int destination = -1;
     while (!pending.empty())
     {
-        const auto [cost, node] = pending.top();
+        const QueueEntry entry = pending.top();
+        const int cost = entry.first;
+        const int node = entry.second;
         pending.pop();
         if (cost != distances[node])
         {
