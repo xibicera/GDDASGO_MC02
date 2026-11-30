@@ -28,11 +28,11 @@ RoomType Room::randomizedType()
     return roomType;
 }
 
-std::string Room::readTypeName(RoomType type) const
-{   return RoomTypeToString.at(type);  }
+std::string Room::readTypeName() const
+{   return RoomTypeToString.at(roomType);  }
 
 int Room::getX() const
-{   return y;   }
+{   return x;   }
 
 int Room::getY() const
-{   return x;   }
+{   return y;   }

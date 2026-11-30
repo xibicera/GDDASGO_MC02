@@ -20,7 +20,7 @@ private:
 public:
     Room();
     RoomType randomizedType();
-    std::string readTypeName(RoomType type) const;
+    std::string readTypeName() const;
 
     int getX() const;
     int getY() const;
