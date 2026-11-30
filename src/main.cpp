@@ -129,7 +129,7 @@ void printDFSRoute(const Matrix& m, const Routing& r, std::string type)
     for (size_t i = 0; i < r.path.size(); i++)
     {
         const Room& room = m.whatRoom(r.path[i]);
-        std::cout << "(" << room.getX() + 1 << " , " << room.getY() << ")";
+        std::cout << "(" << room.getX() + 1 << ", " << room.getY() << ")";
         if(i < r.path.size() - 1)
         {
             std::cout << " -> ";
