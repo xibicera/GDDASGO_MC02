@@ -1,5 +1,5 @@
 # GDDASGO_MC02
-Group No. 1
+Group No. 1 (S20A)
 Bicera, Xi B.
 Lim, Prinz Jakob C.
 Dela Chica, Hans Kyan S.
@@ -20,3 +20,9 @@ The algorithm for generating the gameʼs rooms are available online and may be
 used as a reference, but the instructions on this document will supersede any
 implementation reference online.
 
+Run from the command line terminal and build with cmake like so:
+C:\MCO2>cmake -B build
+C:\MCO2>cmake –build build
+
+The program should print out the coordinates in the grid, a visual representation of the map, and the BFS and DFS traversals
+for different conditions (e.g. most treasure, most mystery, etc.)
